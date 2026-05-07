@@ -1,0 +1,17 @@
+{
+    "actorSpecification": 1,
+    "name": "podcast-guest-finder-scraper",
+    "title": "Podcast Guest Finder Scraper",
+    "description": "Monitors podcast descriptions to identify and extract active guest speakers in a given niche.",
+    "version": "0.0",
+    "meta": {
+        "templateId": "ai-generated-actor",
+        "generatedBy": "copilot-2026"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

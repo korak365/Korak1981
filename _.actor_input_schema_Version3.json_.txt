@@ -1,0 +1,35 @@
+{
+    "title": "Input schema for Podcast Guest Finder Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "The URLs of podcast directories to scrape for guest speakers.",
+            "editor": "requestListSources",
+            "prefill": [
+                {
+                    "url": "https://example.com/podcast-directory"
+                }
+            ]
+        },
+        "nicheKeywords": {
+            "title": "Niche Keywords",
+            "type": "array",
+            "description": "List of keywords to filter podcasts by niche.",
+            "editor": "stringArray",
+            "default": [
+                "technology",
+                "AI",
+                "startups"
+            ]
+        },
+        "maxRequestsPerCrawl": {
+            "title": "Max Requests per Crawl",
+            "type": "integer",
+            "description": "Limit the number of pages the scraper will scrape.",
+            "default": 100
+        }
+    }
+}

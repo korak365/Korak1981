@@ -1,0 +1,50 @@
+// Import Apify SDK and Crawlee modules
+import { Actor } from 'apify';
+import { CheerioCrawler, Dataset } from 'crawlee';
+
+await Actor.init();
+
+// Extract Actor input
+const { startUrls = ['https://example.com/podcast-directory'], nicheKeywords = [], maxRequestsPerCrawl = 100 } = (await Actor.getInput()) ?? {};
+
+const proxyConfiguration = await Actor.createProxyConfiguration();
+
+const crawler = new CheerioCrawler({
+    proxyConfiguration,
+    maxRequestsPerCrawl,
+    async requestHandler({ enqueueLinks, request, $, log }) {
+        log.info(`Now scraping: ${request.loadedUrl}`);
+
+        // Extract podcast data
+        const podcasts = $('.podcast-item'); // Update the selector as per the website's structure
+
+        const scrapedData = podcasts.map((index, element) => {
+            const podcastName = $(element).find('.podcast-title').text().trim();
+            const episodeTitle = $(element).find('.episode-title').text().trim();
+            const guestName = $(element).find('.guest-name').text().trim(); // Update according to guest name selector
+            const description = $(element).find('.description').text().trim();
+            const url = $(element).find('a.podcast-link').attr('href');
+
+            // Match keywords in episode description
+            const keywordsMatch = nicheKeywords.filter(keyword => description.includes(keyword));
+
+            return { podcastName, episodeTitle, guestName, description, keywordsMatch, url };
+        }).get();
+
+        // Save extracted data to a Dataset
+        for (const data of scrapedData) {
+            if (data.keywordsMatch.length > 0) {
+                await Dataset.pushData(data);
+            }
+        }
+
+        // Enqueue additional links to continue crawling
+        await enqueueLinks({
+            selector: '.pagination a', // Pagination link selector
+        });
+    },
+});
+
+await crawler.run(startUrls);
+
+await Actor.exit();

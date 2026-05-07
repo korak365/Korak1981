@@ -1,0 +1,65 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "podcastName": {
+            "type": "string",
+            "title": "Podcast Name"
+        },
+        "episodeTitle": {
+            "type": "string",
+            "title": "Episode Title"
+        },
+        "guestName": {
+            "type": "string",
+            "title": "Guest Name"
+        },
+        "description": {
+            "type": "string",
+            "title": "Episode Description"
+        },
+        "keywordsMatch": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "title": "Matching Keywords"
+        },
+        "url": {
+            "type": "string",
+            "title": "Podcast URL"
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["podcastName", "episodeTitle", "guestName", "keywordsMatch", "url"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "podcastName": {
+                        "label": "Podcast Name",
+                        "format": "text"
+                    },
+                    "episodeTitle": {
+                        "label": "Episode Title",
+                        "format": "text"
+                    },
+                    "guestName": {
+                        "label": "Guest Name",
+                        "format": "text"
+                    },
+                    "keywordsMatch": {
+                        "label": "Keywords Matched",
+                        "format": "array"
+                    },
+                    "url": {
+                        "label": "URL",
+                        "format": "link"
+                    }
+                }
+            }
+        }
+    }
+}
